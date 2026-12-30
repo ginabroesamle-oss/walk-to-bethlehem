@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk in Wisdom</title>
+<meta name="description" content="A chapter of Proverbs and 3 miles a day, January 1 to 31.">
+<meta property="og:title" content="Walk in Wisdom">
+<meta property="og:description" content="A chapter of Proverbs and 3 miles a day, January 1 to 31.">
+<meta property="og:url" content="https://ginabroesamle-oss.github.io/walk-to-bethlehem/walk-in-wisdom/">
+<meta property="og:image" content="https://ginabroesamle-oss.github.io/walk-to-bethlehem/walk-in-wisdom/icon-512.png">
+<meta name="theme-color" content="#3B3937">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Walk in Wisdom">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Yellowtail&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF9F4,#211F1E);--ink:light-dark(#1B1B1B,#F3F0E8);--soft:light-dark(#55534E,#C4BFB4);--card:light-dark(#FFFFFF,#2E2C2A);--line:light-dark(#CFC8BB,#55514C);--teal:light-dark(#1F7A7D,#8AD6D8);--mint:light-dark(#E1F3F3,#1F3F41);--on:light-dark(#FFFFFF,#123133);--band:light-dark(#3B3937,#171615)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.v{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0}
+p{margin:0}
+.wrap{max-width:640px;margin:0 auto}
+header{background:var(--band);color:#FBF9F4;padding:28px max(5vw,16px) 26px;text-align:center}
+h1{font-size:clamp(36px,10vw,52px);line-height:1.02;text-wrap:balance}
+header p{color:#D8D3CA;margin-top:8px}
+.count{font:400 26px/1.2 'DM Serif Display',Georgia,serif;color:#8AD6D8}
+main{padding:24px max(5vw,16px) 48px}
+label,.lab{display:block;font-weight:700;font-size:16px;line-height:1.4}
+input,textarea{display:block;width:100%;margin-top:8px;font:17px/1.5 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-height:48px}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.start{background:var(--mint);border-radius:16px;padding:20px 18px;display:grid;gap:16px}
+.start h2,.keep h2{font-size:26px;line-height:1.15}
+.start input,.start textarea{background:var(--card)}
+.plan{margin:32px 0 14px}
+.plan h2{font-size:30px;line-height:1.1}
+.plan p{color:var(--soft);margin-top:4px}
+.in{padding:4px 16px 20px;display:grid;gap:18px}
+.step{display:grid;gap:12px;border-top:1.5px solid var(--line);padding-top:16px}
+.tick{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;min-height:44px;border-radius:10px}
+.box{width:44px;height:44px;border-radius:12px;border:2px solid var(--teal);display:grid;place-items:center;color:transparent}
+.tick[aria-pressed=true] .box{background:var(--teal);color:var(--on)}
+.tick b{font:400 22px/1.15 'DM Serif Display',Georgia,serif;display:block}
+.tick small{font-size:14px;color:var(--soft)}
+.walk{background:var(--mint);border:0;border-radius:14px;padding:18px 16px}.walk b{font:400 22px/1.15 'DM Serif Display',Georgia,serif}
+.end{background:var(--band);color:#FBF9F4;border-radius:16px;padding:26px 20px;margin-top:24px;text-align:center}
+.end[hidden]{display:none}
+.end h2{font-size:32px;line-height:1.1}
+.end p{margin-top:10px}
+.keep{border-top:1.5px solid var(--line);margin-top:36px;padding-top:24px}
+.keep p{margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:48px;padding:11px 18px;border-radius:12px;border:2px solid var(--teal);background:var(--teal);color:var(--on);font:700 16px 'DM Sans',sans-serif;cursor:pointer}
+.btn.g{background:none;color:var(--teal)}
+.pan{margin-top:16px;border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.pan[hidden]{display:none}
+#warn{background:#FFE9C7;color:#3A2600;padding:12px max(5vw,16px);text-align:center;font-size:16px}
+#warn[hidden]{display:none}
+footer{text-align:center;color:var(--soft);font-size:15px;margin-top:36px}
+footer .xo{font:400 32px/1.2 Yellowtail,cursive;color:var(--teal)}
+footer p+p{margin-top:10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#1F7A7D;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast,.bar i{transition:none}}
+.map{display:block;width:min(100%,440px);height:auto;margin:18px auto 14px;border-radius:18px}
+.map text{font:700 10px 'DM Sans',sans-serif;text-anchor:middle}
+header .light{font:italic 21px/1.35 'DM Serif Display',Georgia,serif;color:#FFE08A;margin:4px 0 14px;text-wrap:balance}.light b{display:block;font:500 14px 'DM Sans',sans-serif;color:#D8D3CA;margin-top:4px}
+.hop{margin-top:16px;background:#FFD257;border-color:#FFD257;color:#2B2208}
+.idea{margin-top:32px}.idea h2{font-size:30px;line-height:1.1}.idea ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.idea li{background:var(--mint);border-radius:14px;padding:14px 8px;text-align:center}.idea i{display:block;font:400 38px/1 'DM Serif Display',Georgia,serif;color:var(--teal)}.idea b{display:block;font-size:16px;line-height:1.3;margin-top:6px}
+.links{margin-top:36px;display:grid;gap:10px}.links h2{font-size:26px;line-height:1.15;margin-bottom:4px}.links a{display:block;background:var(--teal);color:var(--on);text-decoration:none;border-radius:12px;padding:12px 18px}.links b{display:block;font-size:17px;line-height:1.3}.links small{font-size:14px}
+.tip{margin-top:18px;font-size:16px;color:var(--soft)}
+.ch{background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin-top:12px;scroll-margin-top:12px}.ch.now{border:2px solid var(--teal)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 16px 8px}
+.tick[aria-pressed=true] .box{background:#FFD257;border-color:#D9A520;color:#2B2208}
+.mi{display:flex;align-items:center;gap:8px;font-size:15px}.mi input{width:72px;margin:0;text-align:center}
+.ch summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:8px 16px;color:var(--teal);font-weight:700;font-size:16px}
+.ch summary span::after{content:'';display:inline-block;width:8px;height:8px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:0 0 3px 10px}.ch details[open] summary span::after{transform:rotate(225deg);margin-bottom:-1px}
+.ch summary em{font-style:normal;font-size:14px;font-weight:500;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Walk in Wisdom</h1>
+  <p>31 days, 93 miles and the book of Proverbs</p>
+  <svg class="map" id="map" viewBox="0 0 360 440" role="img" aria-label="A winding path to the sunrise"></svg>
+  <p class="light" id="cr">“Your word is a lamp for my feet, a light on my path.” <b>Psalm 119:105 (NIV)</b></p>
+  <div class="count"><span id="miles">0</span> of 93 miles</div>
+  <p id="count" aria-live="polite">0 of 31 lights, 0 of 93 stones</p>
+  <p id="cheer"></p>
+  <button class="btn hop" id="hop" type="button" hidden>Go to today</button>
+</div></header>
+<div id="warn" role="status" hidden>This browser isn’t saving your notes. Open the link in Safari or Chrome, or use “Copy my journal” before you close the page.</div>
+
+<main><div class="wrap">
+  <section class="start">
+    <p id="how"><strong>Read it.</strong> One chapter of Proverbs a day, starting with Proverbs 1 on January 1. Each chapter lights a lamp.</p>
+    <p id="how2"><strong>Walk it.</strong> 3 miles a day. Each mile lays a stone on the path.</p>
+    <p id="how3"><strong>Live it.</strong> Write down a verse that stood out to you and how you want to live it.</p>
+    <label>Name<input id="nm" autocomplete="given-name" placeholder="Your first name"></label>
+  </section>
+  <section class="idea"><h2>How to structure your walk</h2><ol><li><i>1</i><b>mile of listening</b></li><li><i>1</i><b>mile of prayer</b></li><li><i>1</i><b>mile of worship</b></li></ol></section>
+
+  <div class="plan"><h2>Your 31 days</h2></div>
+  <div id="list"></div>
+
+  <section class="end" id="end" hidden>
+    <h2>You read all of Proverbs and walked 93 miles!</h2>
+    <p>Go back and read what you wrote on day one.</p>
+  </section>
+
+  <section class="links">
+    <h2>Helpful links</h2>
+    <a id="rd" href="https://www.bible.com/bible/111/PRO.1.NIV" target="_blank" rel="noopener"><b>Read today’s chapter</b><small>YouVersion, NIV</small></a>
+    <a id="ls" href="https://www.bible.com/audio-bible/111/PRO.1.NIV" target="_blank" rel="noopener"><b>Listen to today’s chapter</b><small>YouVersion, NIV audio</small></a>
+    <a href="https://bibleproject.com/explore/video/proverbs/" target="_blank" rel="noopener"><b>Watch an overview of Proverbs</b><small>BibleProject, 8-minute video</small></a>
+    <a href="https://www.instagram.com/hiforrest/" target="_blank" rel="noopener"><b>Forrest Frank on Instagram</b><small>@hiforrest</small></a>
+  </section>
+
+  <section class="keep">
+    <h2>Keep your journal safe</h2>
+    <p>Your miles and notes save on this phone, and nobody else can see them. Now and then, tap <em>Copy my journal</em> and paste it into your Notes app. If anything ever disappears, tap <em>Bring back my journal</em> and paste it in.</p>
+    <div class="row"><button class="btn" id="copy" type="button">Copy my journal</button><button class="btn g" id="back" type="button">Bring back my journal</button></div>
+    <div class="pan" id="pan" hidden>
+      <label id="pl" for="pt">Paste your saved journal here</label><textarea id="pt" rows="7"></textarea>
+      <div class="row"><button class="btn" id="go" type="button">Bring it back</button><button class="btn g" id="no" type="button">Close</button></div>
+    </div>
+  </section>
+
+  <div class="row"><button class="btn" id="share" type="button">Copy for my Story</button></div>
+  <p class="tip">Tip: open this link in Safari or Chrome, not inside Instagram, Facebook or another app. Then use Share, <em>Add to Home Screen</em>, and always open it from that icon.</p>
+  <p class="tip"><strong>Grace, not guilt.</strong> Miss a day? Just pick back up.</p>
+
+  <footer>
+    <p class="xo">xo, Gina</p>
+    <p>Walking with <b>@strongerwithgina</b></p>
+  </footer>
+</div></main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/*DATA*/
+const DAYS=31,GOAL=93;
+// The path: 6 rows winding uphill to the sunrise. Each day is 3 stones, then a lamp.
+const PTS=(()=>{const L=48,R=312,g=48,q=g/2,b=414,o=[],W=(x,y)=>o.push([x,y+5*Math.sin((x-L)/(R-L)*2*Math.PI)]);
+for(let r=0;r<6;r++){const y=b-r*g,rt=r%2===0,end=r===5?204:rt?R:L;for(let x=rt?L:R;rt?x<=end:x>=end;x+=rt?1:-1)W(x,y);
+if(r<5)for(let a=1;a<60;a++){const t=a/60*Math.PI;o.push([(rt?R:L)+(rt?1:-1)*q*Math.sin(t),y-q+q*Math.cos(t)])}}
+const [ex,ey]=o[o.length-1];for(let a=1;a<=40;a++){const t=a/40*Math.PI/2;o.push([ex-24*Math.sin(t),ey-24+24*Math.cos(t)])}
+for(let k=1;k<=10;k++)o.push([ex-24,ey-24-k]);return o})();
+const STOPS=(()=>{const d=[0];for(let i=1;i<PTS.length;i++)d.push(d[i-1]+Math.hypot(PTS[i][0]-PTS[i-1][0],PTS[i][1]-PTS[i-1][1]));const T=d[d.length-1],n=DAYS*4;let j=0;
+return [...Array(n)].map((_,k)=>{const s=T*k/(n-1);while(j<d.length-1&&d[j]<s)j++;return PTS[j]})})();
+const f1=n=>n.toFixed(1);
+const stone=(x,y,on,k,plain)=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${plain||on?5.4:2.6}" ry="${plain||on?4.3:2.2}" transform="rotate(${[-14,10,24][k%3]} ${f1(x)} ${f1(y)})" fill="${plain?'#fff':on?['#F3EBDA','#E2D6BF','#EDE2CD'][k%3]:'#6E624C'}" ${plain?'stroke="#6B665C" stroke-width=".8"':on?'stroke="#5E533F" stroke-width=".9"':''}/>`;
+// A little lantern with the chapter number on its glass.
+const lamp=(x,y,n,on,s,plain)=>{const c=plain?'#3B3937':on?'#FFE9A8':'#D8CDB4',m=plain?'#fff':'#2E2C2A';return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})">${on?'<circle r="21" fill="url(#lite)"/>':''}<path d="M-4.5 -11.5A4.5 4.5 0 0 1 4.5 -11.5" fill="none" stroke="${c}" stroke-width="1.5"/><path d="M-6 -8.5L-4 -12H4L6 -8.5Z" fill="${m}" stroke="${c}" stroke-width="1"/><rect x="-8.5" y="-8.5" width="17" height="16" rx="4" fill="${plain?'#fff':on?'#FFD257':'#3B3937'}" stroke="${c}" stroke-width="1.3"/><rect x="-7" y="7.5" width="14" height="3" rx="1.2" fill="${m}" stroke="${c}" stroke-width="1"/><text y="3.4" fill="${plain?'#3B3937':on?'#2B2208':'#fff'}">${n}</text></g>`};
+const map=(lit,miles,plain)=>{const n=lit.filter(Boolean).length,g=plain?0:(n/DAYS+Math.min(1,miles/GOAL))/2,line='M'+PTS.filter((_,i)=>i%6===0||i===PTS.length-1).map(p=>f1(p[0])+' '+f1(p[1])).join('L');
+const rays=[...Array(11)].map((_,i)=>{const a=Math.PI*(1.04+i*.092),c=Math.cos(a),s=Math.sin(a);return `M${f1(180+46*c)} ${f1(106+46*s)}L${f1(180+(i%2?64:76)*c)} ${f1(106+(i%2?64:76)*s)}`}).join('');
+return `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5F68"/><stop offset="1" stop-color="#F2B98A"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient><radialGradient id="lite"><stop offset=".3" stop-color="#FFE48A" stop-opacity=".95"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient></defs>
+${plain?'':`<rect width="360" height="150" fill="#33464D"/><rect width="360" height="150" fill="url(#sky)" opacity="${f1(.35+.65*g)}"/><circle cx="180" cy="106" r="150" fill="url(#glow)" opacity="${(.15+.85*g).toFixed(2)}"/>`}
+<path d="${rays}" stroke="${plain?'#6B665C':'#FFE08A'}" stroke-width="${plain?1.3:3}" stroke-linecap="round" opacity="${plain?1:(.2+.8*g).toFixed(2)}"/><circle cx="180" cy="106" r="37" fill="${plain?'#fff':'#FFD873'}" ${plain?'stroke="#6B665C" stroke-width="1.3"':''}/>
+<path d="M0 118Q60 84 122 112T250 106T360 96V440H0Z" fill="${plain?'#fff':'#3F8B8D'}" ${plain?'stroke="#6B665C" stroke-width="1.3"':''}/>
+${plain?'':'<path d="M0 158Q90 118 180 124T360 150V440H0Z" fill="#2B7476"/><path d="M0 262Q100 226 200 250T360 236V440H0Z" fill="#236567"/><path d="M0 352Q120 322 220 344T360 330V440H0Z" fill="#1B5557"/>'}
+<path d="${line}" fill="none" stroke="${plain?'#EFEBE1':'#A08F6E'}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+${STOPS.map(([x,y],k)=>{const d=Math.floor(k/4),m=k%4;return m<3?stone(x,y,d*3+m<miles,k,plain):''}).join('')}${STOPS.map(([x,y],k)=>k%4===3?lamp(x,y,(k+1)/4,lit[(k-3)/4],k===STOPS.length-1?1.3:1,plain):'').join('')}`};
+const day=n=>new Date(2027,0,1+n);
+const fmt=(d,w='short')=>d.toLocaleDateString('en-US',{weekday:w,month:'short',day:'numeric'});
+/*END*/
+const KEY='proverbs-2027',$=i=>document.getElementById(i);
+const fresh=()=>({name:'',ch:[...Array(DAYS)].map(()=>({}))});
+let st=fresh(),tt;
+const num=v=>Math.max(0,parseFloat(v)||0),total=()=>Math.round(st.ch.reduce((a,c)=>a+num(c.mi),0)*100)/100;
+const done=()=>st.ch.every(c=>c.read)&&total()>=GOAL;
+const good=s=>s&&Array.isArray(s.ch)&&s.ch.length===DAYS;
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(good(s))st=s}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){$('warn').hidden=false}};
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2600)};
+const TICK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>';
+const t0=new Date(),idx=Math.round((new Date(t0.getFullYear(),t0.getMonth(),t0.getDate())-day(0))/864e5),cur=idx>=0&&idx<DAYS?idx:-1;
+
+$('list').innerHTML=st.ch.map((_,i)=>`<div class="ch${i===cur?' now':''}" id="ch${i}"><div class="line"><button class="tick" type="button" id="read${i}" data-i="${i}" data-k="read" aria-pressed="false" aria-label="I read Proverbs ${i+1}"><span class="box">${TICK}</span><span><b>Proverbs ${i+1}</b><small>${i===cur?'Today, ':''}${fmt(day(i))}</small></span></button><label class="mi"><input id="mi${i}" data-i="${i}" data-k="mi" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Miles on ${fmt(day(i))}">miles</label></div>
+<details id="jr${i}"><summary><span>Live it: my verse and journal</span><em id="wrote${i}" hidden>Written</em></summary><div class="in"><label>A verse that stood out to me<textarea id="verse${i}" data-i="${i}" data-k="verse" rows="2"></textarea></label><label>My journal<textarea id="note${i}" data-i="${i}" data-k="note" rows="5"></textarea></label></div></details></div>`).join('');
+
+const wrote=i=>{$('wrote'+i).hidden=!((st.ch[i].verse||'')+(st.ch[i].note||'')).trim()};
+const paint=()=>{const lit=st.ch.map(c=>!!c.read),n=lit.filter(Boolean).length,t=total(),pl=Math.min(GOAL,Math.floor(t));
+  $('map').innerHTML=map(lit,pl);$('map').setAttribute('aria-label',`A winding path to the sunrise with ${n} of 31 lights and ${pl} of 93 stones`);
+  $('miles').textContent=t;$('count').textContent=`${n} of 31 lights, ${pl} of 93 stones`;
+  $('cheer').textContent=done()?'You made it to the sunrise. Well done, friend!':'Read a chapter, light a lamp. Walk a mile, lay a stone.';
+  $('end').hidden=!done();
+  st.ch.forEach((c,i)=>{$('read'+i).setAttribute('aria-pressed',!!c.read);wrote(i)})};
+const change=(f,msg)=>{const w=done();f();save();paint();if(done()&&!w)toast('You made it to the sunrise!');else if(msg)toast(msg())};
+const stones=()=>{const n=Math.min(GOAL,Math.floor(total()));return n===1?'1 stone on your path!':`${n} stones on your path!`};
+const fill=()=>{$('nm').value=st.name||'';st.ch.forEach((c,i)=>{$('mi'+i).value=c.mi||'';$('note'+i).value=c.note||'';$('verse'+i).value=c.verse||''});paint()};
+
+$('nm').addEventListener('input',e=>{st.name=e.target.value;save()});
+$('list').addEventListener('input',e=>{const {i,k}=e.target.dataset;if(i===undefined)return;if(k==='mi')change(()=>{st.ch[i].mi=e.target.value});else{st.ch[i][k]=e.target.value;save();wrote(i)}});
+$('list').addEventListener('change',e=>{if(e.target.dataset.k==='mi'&&!done()&&total()>=1)toast(stones())});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i,c=st.ch[i],k=b.dataset.k;
+  change(()=>{c[k]=!c[k]},c.read?null:()=>`Light ${+i+1} is on!`)});
+{const n=(cur<0?0:cur)+1;$('rd').href=`https://www.bible.com/bible/111/PRO.${n}.NIV`;$('ls').href=`https://www.bible.com/audio-bible/111/PRO.${n}.NIV`;if(cur<0){$('rd').querySelector('b').textContent='Read Proverbs 1';$('ls').querySelector('b').textContent='Listen to Proverbs 1'}}
+$('hop').hidden=cur<0;$('hop').addEventListener('click',()=>{$('ch'+cur).scrollIntoView({block:'start'});$('read'+cur).focus({preventScroll:true})});
+
+const text=()=>['Walk in Wisdom: my Proverbs journal',`Name: ${st.name||''}`,...st.ch.map((c,i)=>`\n== Proverbs ${i+1} ==\nDone: ${c.read?'read':'not yet'}\nMiles: ${num(c.mi)}\nMy verse: ${c.verse||''}\nMy journal: ${c.note||''}`)].join('\n');
+const parse=t=>{t=t.replace(/\r/g,'');const p=t.split(/^== Proverbs (\d+) ==$/m),s=fresh();if(p.length<3)return null;
+  const h=p[0].match(/Name:(.*)/);if(h){s.name=h[1].trim()}
+  for(let i=1;i<p.length;i+=2){const c=s.ch[p[i]-1],m=p[i+1].match(/Done:(.*)\n+Miles:(.*)\n+My verse:([\s\S]*?)\n+My journal:([\s\S]*)/);if(!c||!m)continue;
+    if(m[1].includes('read'))c.read=true;if(num(m[2]))c.mi=String(num(m[2]));c.verse=m[3].trim();c.note=m[4].trim()}
+  return s};
+const show=(l,v,r)=>{$('pan').hidden=false;$('pl').textContent=l;$('pt').value=v;$('go').hidden=!r;$('pt').focus();if(v)$('pt').select()};
+$('copy').addEventListener('click',async()=>{const t=text();try{await navigator.clipboard.writeText(t);toast('Copied! Paste it into your Notes')}catch(e){show('Select all of this, copy it, and paste it into your Notes',t,false)}});
+$('back').addEventListener('click',()=>show('Paste your saved journal here. It will replace what’s on this page.','',true));
+$('no').addEventListener('click',()=>{$('pan').hidden=true});
+$('go').addEventListener('click',()=>{const s=parse($('pt').value);if(!s){toast('That doesn’t look like a saved journal');return}st=s;save();fill();$('pan').hidden=true;toast('Your journal is back!')});
+
+$('share').addEventListener('click',async()=>{const t=`I’ve read ${st.ch.filter(c=>c.read).length} of 31 chapters of Proverbs and walked ${total()} of 93 miles! Walking with @strongerwithgina`;try{await navigator.clipboard.writeText(t);toast('Copied! Paste it in your Story')}catch(e){show('Select all of this and copy it for your Story',t,false)}});
+
+const boot=d=>{load();if(good(d?.st))st=d.st;save();fill();};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
