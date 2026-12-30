@@ -74,6 +74,7 @@ header .light{font:italic 21px/1.35 'DM Serif Display',Georgia,serif;color:#FFE0
 .hop{margin-top:16px;background:#FFD257;border-color:#FFD257;color:#2B2208}
 .idea{margin-top:32px}.idea h2{font-size:30px;line-height:1.1}.idea ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .idea li{background:var(--mint);border-radius:14px;padding:14px 8px;text-align:center}.idea i{display:block;font:400 38px/1 'DM Serif Display',Georgia,serif;color:var(--teal)}.idea b{display:block;font-size:16px;line-height:1.3;margin-top:6px}
+.fresh{background:#FFE9C7;color:#3A2600;border-radius:16px;padding:18px;margin-bottom:16px}.fresh[hidden]{display:none}.fresh h2{font-size:24px;line-height:1.15}.fresh .g{color:#1F7A7D;border-color:#1F7A7D}.fresh .btn:not(.g){background:#1F7A7D;border-color:#1F7A7D;color:#fff}
 .links{margin-top:36px;display:grid;gap:10px}.links h2{font-size:26px;line-height:1.15;margin-bottom:4px}.links a{display:block;background:var(--teal);color:var(--on);text-decoration:none;border-radius:12px;padding:12px 18px}.links b{display:block;font-size:17px;line-height:1.3}.links small{font-size:14px}
 .tip{margin-top:18px;font-size:16px;color:var(--soft)}
 .ch{background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin-top:12px;scroll-margin-top:12px}.ch.now{border:2px solid var(--teal)}
@@ -99,10 +100,16 @@ header .light{font:italic 21px/1.35 'DM Serif Display',Georgia,serif;color:#FFE0
 <div id="warn" role="status" hidden>This browser isn’t saving your notes. Open the link in Safari or Chrome, or use “Copy my journal” before you close the page.</div>
 
 <main><div class="wrap">
+  <section class="fresh" id="fresh" role="status" hidden>
+    <h2>Already started?</h2>
+    <p>This tracker is empty on this phone. If you saved your journal in your Notes, you can bring it back.</p>
+    <div class="row"><button class="btn" id="freshGo" type="button">Bring back my journal</button><button class="btn g" id="freshNo" type="button">I’m new here</button></div>
+  </section>
   <section class="start">
     <p id="how"><strong>Read it.</strong> One chapter of Proverbs a day, starting with Proverbs 1 on January 1. Each chapter lights a lamp.</p>
     <p id="how2"><strong>Walk it.</strong> 3 miles a day. Each mile lays a stone on the path.</p>
     <p id="how3"><strong>Live it.</strong> Write down a verse that stood out to you and how you want to live it.</p>
+    <p><strong>So your miles save:</strong> Open this link in Safari or Chrome, not inside Instagram, Facebook or another app. Then use Share, <em>Add to Home Screen</em>, and always open it from that icon.</p>
     <label>Name<input id="nm" autocomplete="given-name" placeholder="Your first name"></label>
   </section>
   <section class="idea"><h2>How to structure your walk</h2><ol><li><i>1</i><b>mile of listening</b></li><li><i>1</i><b>mile of prayer</b></li><li><i>1</i><b>mile of worship</b></li></ol></section>
@@ -134,7 +141,6 @@ header .light{font:italic 21px/1.35 'DM Serif Display',Georgia,serif;color:#FFE0
   </section>
 
   <div class="row"><button class="btn" id="share" type="button">Copy for my Story</button></div>
-  <p class="tip">Tip: open this link in Safari or Chrome, not inside Instagram, Facebook or another app. Then use Share, <em>Add to Home Screen</em>, and always open it from that icon.</p>
   <p class="tip"><strong>Grace, not guilt.</strong> Miss a day? Just pick back up.</p>
 
   <footer>
@@ -174,11 +180,13 @@ const fmt=(d,w='short')=>d.toLocaleDateString('en-US',{weekday:w,month:'short',d
 /*END*/
 const KEY='proverbs-2027',$=i=>document.getElementById(i);
 const fresh=()=>({name:'',ch:[...Array(DAYS)].map(()=>({}))});
-let st=fresh(),tt;
+let st=fresh(),tt,nt,had=false;
 const num=v=>Math.max(0,parseFloat(v)||0),total=()=>Math.round(st.ch.reduce((a,c)=>a+num(c.mi),0)*100)/100;
 const done=()=>st.ch.every(c=>c.read)&&total()>=GOAL;
 const good=s=>s&&Array.isArray(s.ch)&&s.ch.length===DAYS;
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(good(s))st=s}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(good(s)){st=s;had=true}}catch(e){}};
+// Ask the browser to keep this page's memory instead of clearing it when space runs low.
+try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){$('warn').hidden=false}};
 const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2600)};
 const TICK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>';
@@ -194,12 +202,15 @@ const paint=()=>{const lit=st.ch.map(c=>!!c.read),n=lit.filter(Boolean).length,t
   $('cheer').textContent=done()?'You made it to the sunrise. Well done, friend!':'Read a chapter, light a lamp. Walk a mile, lay a stone.';
   $('end').hidden=!done();
   st.ch.forEach((c,i)=>{$('read'+i).setAttribute('aria-pressed',!!c.read);wrote(i)})};
-const change=(f,msg)=>{const w=done();f();save();paint();if(done()&&!w)toast('You made it to the sunrise!');else if(msg)toast(msg())};
+// After the first thing logged each day, a gentle reminder to keep a copy.
+const nudge=()=>{const d=new Date().toDateString();if(st.nudged===d)return;clearTimeout(nt);nt=setTimeout(()=>{st.nudged=d;save();toast('Saved! Tap “Copy my journal” now and then to keep a backup')},3200)};
+const started=()=>{$('fresh').hidden=true;nudge()};
+const change=(f,msg)=>{const w=done();f();save();paint();started();if(done()&&!w)toast('You made it to the sunrise!');else if(msg)toast(msg())};
 const stones=()=>{const n=Math.min(GOAL,Math.floor(total()));return n===1?'1 stone on your path!':`${n} stones on your path!`};
 const fill=()=>{$('nm').value=st.name||'';st.ch.forEach((c,i)=>{$('mi'+i).value=c.mi||'';$('note'+i).value=c.note||'';$('verse'+i).value=c.verse||''});paint()};
 
 $('nm').addEventListener('input',e=>{st.name=e.target.value;save()});
-$('list').addEventListener('input',e=>{const {i,k}=e.target.dataset;if(i===undefined)return;if(k==='mi')change(()=>{st.ch[i].mi=e.target.value});else{st.ch[i][k]=e.target.value;save();wrote(i)}});
+$('list').addEventListener('input',e=>{const {i,k}=e.target.dataset;if(i===undefined)return;if(k==='mi')change(()=>{st.ch[i].mi=e.target.value});else{st.ch[i][k]=e.target.value;save();wrote(i);started()}});
 $('list').addEventListener('change',e=>{if(e.target.dataset.k==='mi'&&!done()&&total()>=1)toast(stones())});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i,c=st.ch[i],k=b.dataset.k;
   change(()=>{c[k]=!c[k]},c.read?null:()=>`Light ${+i+1} is on!`)});
@@ -215,12 +226,14 @@ const parse=t=>{t=t.replace(/\r/g,'');const p=t.split(/^== Proverbs (\d+) ==$/m)
 const show=(l,v,r)=>{$('pan').hidden=false;$('pl').textContent=l;$('pt').value=v;$('go').hidden=!r;$('pt').focus();if(v)$('pt').select()};
 $('copy').addEventListener('click',async()=>{const t=text();try{await navigator.clipboard.writeText(t);toast('Copied! Paste it into your Notes')}catch(e){show('Select all of this, copy it, and paste it into your Notes',t,false)}});
 $('back').addEventListener('click',()=>show('Paste your saved journal here. It will replace what’s on this page.','',true));
+$('freshGo').addEventListener('click',()=>{$('fresh').hidden=true;$('back').click();$('pan').scrollIntoView({block:'center'})});
+$('freshNo').addEventListener('click',()=>{st.seen=true;save();$('fresh').hidden=true});
 $('no').addEventListener('click',()=>{$('pan').hidden=true});
-$('go').addEventListener('click',()=>{const s=parse($('pt').value);if(!s){toast('That doesn’t look like a saved journal');return}st=s;save();fill();$('pan').hidden=true;toast('Your journal is back!')});
+$('go').addEventListener('click',()=>{const s=parse($('pt').value);if(!s){toast('That doesn’t look like a saved journal');return}st=s;save();fill();$('fresh').hidden=true;$('pan').hidden=true;toast('Your journal is back!')});
 
 $('share').addEventListener('click',async()=>{const t=`I’ve read ${st.ch.filter(c=>c.read).length} of 31 chapters of Proverbs and walked ${total()} of 93 miles! Walking with @strongerwithgina`;try{await navigator.clipboard.writeText(t);toast('Copied! Paste it in your Story')}catch(e){show('Select all of this and copy it for your Story',t,false)}});
 
-const boot=d=>{load();if(good(d?.st))st=d.st;save();fill();};
+const boot=d=>{load();if(good(d?.st)){st=d.st;had=true}if(!had&&cur>0)$('fresh').hidden=false;if(had)save();fill();};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
