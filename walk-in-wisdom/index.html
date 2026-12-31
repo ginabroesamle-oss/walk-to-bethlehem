@@ -75,6 +75,7 @@ header .light{font:italic 21px/1.35 'DM Serif Display',Georgia,serif;color:#FFE0
 .idea{margin-top:32px}.idea h2{font-size:30px;line-height:1.1}.idea ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .idea li{background:var(--mint);border-radius:14px;padding:14px 8px;text-align:center}.idea i{display:block;font:400 38px/1 'DM Serif Display',Georgia,serif;color:var(--teal)}.idea b{display:block;font-size:16px;line-height:1.3;margin-top:6px}
 .fresh{background:#FFE9C7;color:#3A2600;border-radius:16px;padding:18px;margin-bottom:16px}.fresh[hidden]{display:none}.fresh h2{font-size:24px;line-height:1.15}.fresh .g{color:#1F7A7D;border-color:#1F7A7D}.fresh .btn:not(.g){background:#1F7A7D;border-color:#1F7A7D;color:#fff}
+.add{border-top:1.5px solid var(--line);padding-top:16px;display:grid;gap:10px}.add p:has(.sh){display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}.sh{width:40px;height:40px;padding:7px;background:var(--card);border-radius:10px;color:var(--teal)}
 .links{margin-top:36px;display:grid;gap:10px}.links h2{font-size:26px;line-height:1.15;margin-bottom:4px}.links a{display:block;background:var(--teal);color:var(--on);text-decoration:none;border-radius:12px;padding:12px 18px}.links b{display:block;font-size:17px;line-height:1.3}.links small{font-size:14px}
 .tip{margin-top:18px;font-size:16px;color:var(--soft)}
 .ch{background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin-top:12px;scroll-margin-top:12px}.ch.now{border:2px solid var(--teal)}
@@ -109,7 +110,11 @@ header .light{font:italic 21px/1.35 'DM Serif Display',Georgia,serif;color:#FFE0
     <p id="how"><strong>Read it.</strong> One chapter of Proverbs a day, starting with Proverbs 1 on January 1. Each chapter lights a lamp.</p>
     <p id="how2"><strong>Walk it.</strong> 3 miles a day. Each mile lays a stone on the path.</p>
     <p id="how3"><strong>Live it.</strong> Write down a verse that stood out to you and how you want to live it.</p>
-    <p><strong>So your miles save:</strong> Open this link in Safari or Chrome, not inside Instagram, Facebook or another app. Then use Share, <em>Add to Home Screen</em>, and always open it from that icon.</p>
+    <div class="add"><strong>So your miles save, add this to your Home Screen</strong>
+    <p>Open this link in Safari or Chrome, not inside Instagram, Facebook or another app.</p>
+    <p><svg class="sh" viewBox="0 0 24 24" role="img" aria-label="Share button: a square with an arrow pointing up"><path d="M8 9H5.5V21.5H18.5V9H16M12 15V2.5M8 6.2L12 2.3L16 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>iPhone:</b> Tap the Share button, then <em>Add to Home Screen</em>. Don’t see it? Tap the three dots first.</span></p>
+    <p><svg class="sh" viewBox="0 0 24 24" role="img" aria-label="Menu button: three dots"><g fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></g></svg><span><b>Android:</b> Tap the three dots in Chrome, then <em>Add to Home screen</em>.</span></p>
+    <p>Always open it from that icon.</p></div>
     <label>Name<input id="nm" autocomplete="given-name" placeholder="Your first name"></label>
   </section>
   <section class="idea"><h2>How to structure your walk</h2><ol><li><i>1</i><b>mile of listening</b></li><li><i>1</i><b>mile of prayer</b></li><li><i>1</i><b>mile of worship</b></li></ol></section>
